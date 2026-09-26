@@ -1,21 +1,24 @@
 # Linux Terminal Commands Reference
 
-A comprehensive, well-organized guide to essential Linux terminal commands. Currently focused on **Zorin OS**, with plans to expand to other distributions.
+A comprehensive, well-organized guide to essential Linux terminal commands. Covers **Zorin OS**, **Ubuntu**, and **Arch Linux**, with a dedicated comparison section so you can see at a glance where the three diverge.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Zorin OS](https://img.shields.io/badge/Zorin%20OS-Supported-brightgreen)
+![Ubuntu](https://img.shields.io/badge/Ubuntu-Supported-brightgreen)
+![Arch Linux](https://img.shields.io/badge/Arch%20Linux-Supported-blue)
 ![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-orange.svg)
 
 ## 📋 Table of Contents
 
 - [About This Repository](#about-this-repository)
+- [🆚 OS Comparison at a Glance](#-os-comparison-at-a-glance)
 - [⚡ Quick Reference - Most Used Commands](#-quick-reference---most-used-commands)
   - [Software Management](#software-management)
   - [System Control](#system-control)
   - [File Operations](#file-operations)
   - [Navigation](#navigation)
   - [Getting Help](#getting-help)
-- [📚 Complete Command Reference](#-complete-command-reference)
+- [📚 Complete Command Reference (Zorin OS / Ubuntu — APT-based)](#-complete-command-reference-zorin-os--ubuntu--apt-based)
   - [💻 System Information](#-system-information)
   - [📦 Package Management](#-package-management)
   - [📁 File and Directory Operations](#-file-and-directory-operations)
@@ -31,6 +34,13 @@ A comprehensive, well-organized guide to essential Linux terminal commands. Curr
   - [🗜️ Compression and Archives](#️-compression-and-archives)
   - [🛠️ System Maintenance](#️-system-maintenance)
   - [🐚 Shell Utilities](#-shell-utilities)
+- [🎯 Ubuntu-Specific Notes](#-ubuntu-specific-notes)
+- [🏹 Arch Linux Manual](#-arch-linux-manual)
+  - [Package Management (Pacman)](#package-management-pacman)
+  - [AUR Helpers](#aur-helpers)
+  - [System Info & Maintenance](#system-info--maintenance)
+  - [Arch-Specific Files & Concepts](#arch-specific-files--concepts)
+- [🆚 Full Distro Diff Tables](#-full-distro-diff-tables)
 - [Contributing](#contributing)
 - [Roadmap](#roadmap)
 
@@ -38,22 +48,47 @@ A comprehensive, well-organized guide to essential Linux terminal commands. Curr
 
 ## 🎯 About This Repository
 
-This repository serves as a practical reference for Linux terminal commands, organized by category for easy navigation. Each command includes:
+This repository serves as a practical reference for Linux terminal commands, organized by category for easy navigation, across three distributions people actually run day-to-day:
+
+- **Zorin OS** — Ubuntu-based, beginner-friendly desktop
+- **Ubuntu** — the upstream Debian-based distro Zorin builds on
+- **Arch Linux** — rolling-release, minimal, pacman-based
+
+Each command includes:
 - **What it does**: Clear explanation in simple terms
 - **When to use it**: Real-world scenarios
 - **How to use it**: Command syntax with common options
 - **Examples**: Copy-paste ready commands
 
-**Current Support**: Zorin OS (Ubuntu-based)  
-**Coming Soon**: Fedora, Arch Linux, openSUSE, and more
+**Current Support**: Zorin OS, Ubuntu, Arch Linux
+**Coming Soon**: Fedora, openSUSE, and more
 
-> 💡 **New to terminal?** Start with the [Quick Reference](#-quick-reference---most-used-commands) section below for the most commonly used commands!
+> 💡 **New to terminal?** Start with the [Quick Reference](#-quick-reference---most-used-commands) section, then check [OS Comparison at a Glance](#-os-comparison-at-a-glance) to see how your distro differs.
+
+---
+
+## 🆚 OS Comparison at a Glance
+
+| Aspect | Zorin OS | Ubuntu | Arch Linux |
+|--------|----------|--------|------------|
+| Base | Ubuntu (Debian) | Debian | Independent |
+| Release model | Point release (LTS-based) | Point release + LTS every 2 yrs | Rolling release |
+| Package manager | `apt` (+ `.deb`) | `apt` (+ `.deb`) | `pacman` (+ `.pkg.tar.zst`) |
+| Universal packages | Flatpak (pre-installed), Snap available | Snap (pre-installed), Flatpak available | Flatpak (optional), AUR (source-based) |
+| Community repo | PPAs | PPAs | AUR (Arch User Repository) |
+| Default shell | Bash | Bash | Bash (zsh common) |
+| Init system | systemd | systemd | systemd |
+| Default firewall tool | `ufw` (usually pre-installed) | `ufw` (install separately on Server) | `iptables`/`nftables` (manual setup, `ufw` optional) |
+| Config philosophy | Pre-configured, GUI-first | Balanced defaults | Minimal, DIY ("Arch Way") |
+| Kernel freshness | Stable, older | Stable, older | Very current, rolling |
+| Install method | Live ISO, GUI installer | Live ISO, GUI installer (Ubiquity/Subiquity) | Manual CLI install (`archinstall` script optional) |
+| Typical use case | Windows/macOS switchers | General desktop & servers | Advanced users, custom builds |
 
 ---
 
 ## ⚡ Quick Reference - Most Used Commands
 
-This section contains the commands you'll use 90% of the time. Bookmark this for quick access!
+This section contains the commands you'll use 90% of the time on **Zorin OS or Ubuntu**. Bookmark this for quick access! (Arch equivalents are in the [Arch Linux Manual](#-arch-linux-manual) further down.)
 
 ### Software Management
 
@@ -127,9 +162,9 @@ This section contains the commands you'll use 90% of the time. Bookmark this for
 
 ---
 
-## 📚 Complete Command Reference
+## 📚 Complete Command Reference (Zorin OS / Ubuntu — APT-based)
 
-Below is the comprehensive guide organized by category. Each section goes deeper into specific topics.
+Zorin OS and Ubuntu share the same underlying package manager and file layout, so this entire section applies to **both** — any Ubuntu-only quirks are called out in [Ubuntu-Specific Notes](#-ubuntu-specific-notes) right after it.
 
 ---
 
@@ -156,7 +191,7 @@ Below is the comprehensive guide organized by category. Each section goes deeper
 ### Memory and Storage
 
 | Command | What It Does | When to Use | Common Options |
-|---------|-------------|-------------|----------------|
+|---------|-------------|-------------|-----------------|
 | `free -h` | Shows RAM and swap usage | Checking available memory | `-m` (MB), `-g` (GB) |
 | `df -h` | Displays disk space usage | Checking storage availability | `-T` (show filesystem type) |
 | `uptime` | Shows system uptime and load | Checking system stability | N/A |
@@ -280,7 +315,7 @@ Below is the comprehensive guide organized by category. Each section goes deeper
 
 **Format**: `rwxrwxrwx` (owner, group, others)
 - `r` (read) = 4
-- `w` (write) = 2  
+- `w` (write) = 2
 - `x` (execute) = 1
 
 **Common Permission Values**:
@@ -583,7 +618,7 @@ Below is the comprehensive guide organized by category. Each section goes deeper
 
 ## 🔧 System Services
 
-Zorin OS uses **systemd** for service management.
+Zorin OS and Ubuntu use **systemd** for service management.
 
 ### Service Control
 
@@ -687,7 +722,7 @@ Zorin OS uses **systemd** for service management.
 | `crontab -l` | Lists scheduled cron jobs | View scheduled tasks | Shows current crontab |
 | `sudo nano /etc/crontab` | Edits system-wide cron jobs | System-level scheduling | System crontab |
 
-**Cron Format**: `minute hour day month weekday command`  
+**Cron Format**: `minute hour day month weekday command`
 **Example**: `0 2 * * * /path/to/script.sh` (runs at 2 AM daily)
 
 ---
@@ -755,3 +790,167 @@ history | grep apt           # Search history
 cat file.txt | sort | uniq  # Sort and remove duplicates
 df -h | grep /dev/sda       # Filter disk info
 ```
+
+---
+
+## 🎯 Ubuntu-Specific Notes
+
+Ubuntu shares essentially the whole APT-based reference above with Zorin OS, since Zorin is built directly on Ubuntu. The differences that actually matter day-to-day:
+
+| Item | Ubuntu Behavior | Notes |
+|------|-----------------|-------|
+| Universal packages | **Snap** pre-installed and used for core apps (Firefox, etc.) | Zorin often swaps some Snaps for Flatpak/deb |
+| Snap commands | `snap install <pkg>`, `snap list`, `snap remove <pkg>`, `sudo snap refresh` | Separate ecosystem from apt |
+| PPAs | `sudo add-apt-repository ppa:<user>/<ppa-name>` then `sudo apt update` | Adds third-party repos; remove with `sudo add-apt-repository --remove ppa:...` |
+| LTS releases | Every 2 years (e.g. 22.04, 24.04), 5 years support | `sudo do-release-upgrade` to move between releases |
+| Server edition | No GUI by default, uses **Subiquity** installer | `sudo apt install ubuntu-desktop` adds GUI |
+| Netplan | Network config via YAML in `/etc/netplan/*.yaml` | Apply with `sudo netplan apply` |
+| Firewall default | `ufw` installed but **inactive** by default on Desktop; not installed by default on Server | `sudo apt install ufw` if missing, then `sudo ufw enable` |
+| Snap package commands | | |
+
+### Snap Package Management
+
+| Command | What It Does | Example |
+|---------|-------------|---------|
+| `snap find <keyword>` | Searches the Snap Store | `snap find spotify` |
+| `sudo snap install <pkg>` | Installs a snap | `sudo snap install spotify` |
+| `sudo snap remove <pkg>` | Removes a snap | `sudo snap remove spotify` |
+| `snap list` | Lists installed snaps | See what's installed |
+| `sudo snap refresh` | Updates all snaps | Snaps auto-update by default |
+| `snap info <pkg>` | Shows package details | `snap info vlc` |
+
+### PPA Management
+
+| Command | What It Does | Example |
+|---------|-------------|---------|
+| `sudo add-apt-repository ppa:<name>` | Adds a PPA | `sudo add-apt-repository ppa:graphics-drivers/ppa` |
+| `sudo apt update` | Refreshes with new PPA included | Run right after adding |
+| `sudo add-apt-repository --remove ppa:<name>` | Removes a PPA | Cleanup |
+| `ls /etc/apt/sources.list.d/` | Lists added PPAs/repos | See what's configured |
+
+---
+
+## 🏹 Arch Linux Manual
+
+Arch takes a fundamentally different approach: **pacman** instead of apt/dpkg, a rolling release with no fixed versions, and a "do it yourself" philosophy — very little is configured for you out of the box.
+
+### Package Management (Pacman)
+
+| Command | What It Does | Ubuntu/apt Equivalent | Example |
+|---------|-------------|------------------------|---------|
+| `sudo pacman -Syu` | Syncs repos and upgrades **everything** | `apt update && apt upgrade` | Run this regularly — never partial upgrade |
+| `sudo pacman -S <package>` | Installs a package | `apt install` | `sudo pacman -S neovim` |
+| `sudo pacman -R <package>` | Removes a package (keeps config/deps) | `apt remove` | `sudo pacman -R neovim` |
+| `sudo pacman -Rs <package>` | Removes package + unneeded dependencies | `apt autoremove` (combined) | `sudo pacman -Rs neovim` |
+| `sudo pacman -Rns <package>` | Removes package, deps, and config files | `apt purge` | Full cleanup |
+| `pacman -Ss <keyword>` | Searches repos | `apt search` | `pacman -Ss editor` |
+| `pacman -Si <package>` | Shows package info (repo) | `apt show` | `pacman -Si neovim` |
+| `pacman -Qi <package>` | Shows info for installed package | `dpkg -s` | Local package info |
+| `pacman -Q` | Lists all installed packages | `apt list --installed` | Full list |
+| `pacman -Qdt` | Lists orphaned packages | N/A (closest: leftover deps) | `sudo pacman -Rns $(pacman -Qdtq)` to clean |
+| `sudo pacman -Sc` | Clears package cache (keeps latest versions) | `apt autoclean` | Frees space |
+| `sudo pacman -Scc` | Clears **entire** package cache | `apt clean` | ⚠️ Removes all cached packages |
+| `sudo pacman -Fy` | Updates the file database | N/A | Needed before `pacman -F` |
+| `pacman -F <file>` | Finds which package owns a file | `dpkg -S` | `pacman -F /usr/bin/vim` |
+
+⚠️ **Never do a partial upgrade** (installing a single package without syncing the whole system first) — this is one of the most common ways to break an Arch install.
+
+### AUR Helpers
+
+The **AUR (Arch User Repository)** is a community repo of build scripts (`PKGBUILD`s), not pre-built binaries — pacman alone doesn't touch it. Most users install an **AUR helper** on top of pacman:
+
+| Command | What It Does | Example |
+|---------|-------------|---------|
+| `yay -S <package>` | Installs from repos or AUR | `yay -S visual-studio-code-bin` |
+| `yay -Syu` | Updates system + AUR packages | Combined update |
+| `yay -Ss <keyword>` | Searches repos + AUR | `yay -Ss discord` |
+| `yay -Yc` | Cleans unneeded AUR dependencies | Cache cleanup |
+| `paru -S <package>` | Same as yay, alternative helper | Rust-based, popular alternative |
+
+Installing `yay` from source (no AUR helper installed yet):
+```bash
+sudo pacman -S --needed git base-devel
+git clone https://aur.archlinux.org/yay.git
+cd yay
+makepkg -si
+```
+
+### System Info & Maintenance
+
+| Command | What It Does | Notes |
+|---------|-------------|-------|
+| `uname -a` | Kernel/arch info | Same as Ubuntu |
+| `neofetch` / `fastfetch` | System summary in terminal | Popular on Arch for aesthetics, install via pacman |
+| `pacman -Qm` | Lists foreign (AUR/manually installed) packages | Not tracked by official repos |
+| `journalctl -p 3 -xb` | Shows boot errors (priority 3 = error) | Common first troubleshooting step |
+| `mirrorlist` refresh | `sudo pacman-mirrors --fasttrack` (Manjaro) or `reflector` (Arch) | Speeds up downloads |
+| `sudo reflector --latest 20 --sort rate --save /etc/pacman.d/mirrorlist` | Regenerates mirrorlist by speed | Run occasionally for faster installs |
+
+### Arch-Specific Files & Concepts
+
+| Item | Path / Concept | Purpose |
+|------|-----------------|---------|
+| Package build script | `PKGBUILD` | Recipe used by `makepkg` to build a package from source |
+| Pacman config | `/etc/pacman.conf` | Enable repos (multilib, etc.), configure options |
+| Mirrorlist | `/etc/pacman.d/mirrorlist` | Ordered list of download mirrors |
+| Package cache | `/var/cache/pacman/pkg/` | Where downloaded packages are stored |
+| Arch Wiki | wiki.archlinux.org | The de facto documentation source — often the best answer even for other distros |
+| `archinstall` | Guided TUI installer script | Optional; simplifies the traditionally manual install process |
+
+---
+
+## 🆚 Full Distro Diff Tables
+
+### Package Management Diff
+
+| Task | Zorin OS | Ubuntu | Arch Linux |
+|------|----------|--------|------------|
+| Update system | `sudo apt update && sudo apt upgrade -y` | `sudo apt update && sudo apt upgrade -y` | `sudo pacman -Syu` |
+| Install package | `sudo apt install <pkg>` | `sudo apt install <pkg>` | `sudo pacman -S <pkg>` |
+| Remove package | `sudo apt remove <pkg>` | `sudo apt remove <pkg>` | `sudo pacman -R <pkg>` |
+| Remove + deps + config | `sudo apt purge <pkg>` | `sudo apt purge <pkg>` | `sudo pacman -Rns <pkg>` |
+| Search packages | `apt search <term>` | `apt search <term>` | `pacman -Ss <term>` |
+| Show package info | `apt show <pkg>` | `apt show <pkg>` | `pacman -Si <pkg>` |
+| List installed | `apt list --installed` | `apt list --installed` | `pacman -Q` |
+| Clean package cache | `sudo apt clean` | `sudo apt clean` | `sudo pacman -Scc` |
+| Community/user packages | PPAs | PPAs, Snap | AUR (via yay/paru) |
+| Universal app formats | Flatpak (default), Snap | Snap (default), Flatpak | Flatpak (optional) |
+
+### System & Config Diff
+
+| Aspect | Zorin OS | Ubuntu | Arch Linux |
+|--------|----------|--------|------------|
+| Network config | NetworkManager (GUI + `nmcli`) | NetworkManager or Netplan (`/etc/netplan/`) | `systemd-networkd` or NetworkManager (manual setup) |
+| Firewall | `ufw`, often pre-enabled | `ufw`, usually inactive by default | No default; `iptables`/`nftables` or optional `ufw` |
+| Default DE | GNOME-based (Zorin Desktop) | GNOME | None — user chooses (KDE, GNOME, i3, Hyprland, etc.) |
+| Boot loader | GRUB | GRUB | GRUB or systemd-boot (user choice) |
+| Kernel updates | Bundled with `apt upgrade` | Bundled with `apt upgrade` | Bundled with `pacman -Syu`, always latest stable |
+| Config files needed out of the box | Minimal — mostly pre-set | Minimal | Extensive — Xorg/Wayland, audio, network often manual |
+| Documentation | Zorin help docs | Ubuntu docs/AskUbuntu | Arch Wiki (widely considered best-in-class) |
+
+### Philosophy Diff
+
+| | Zorin OS | Ubuntu | Arch Linux |
+|--|----------|--------|------------|
+| Target user | Newcomers, Windows/macOS switchers | General purpose, servers, cloud | Users who want full control & understanding |
+| "It just works" vs "You build it" | It just works | It just works (mostly) | You build it |
+| Update cadence | Point releases | Point releases + LTS | Continuous rolling |
+| Customization ceiling | Moderate | Moderate-high | Very high |
+
+---
+
+## Contributing
+
+Contributions are welcome! Feel free to submit a pull request with:
+- Additional commands for existing distros
+- New distro sections (Fedora, openSUSE, etc.)
+- Corrections or clarifications
+- More real-world examples
+
+## Roadmap
+
+- [ ] Add Fedora / DNF section
+- [ ] Add openSUSE / Zypper section
+- [ ] Add shell-specific sections (zsh, fish)
+- [ ] Add a scripting/automation cheatsheet
+- [ ] Add container tooling (Docker/Podman) section
